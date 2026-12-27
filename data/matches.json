@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27T22:29:43.711Z",
+ "updatedAt": "2026-12-27T23:02:07.653Z",
  "matches": [
   {
    "code": "周一001",
@@ -99,6 +99,7 @@
     "euroLive": "1.88 / 3.50 / 4.25",
     "rr": 95
    },
+   "crownStale": true,
    "analysis": {
     "dqdId": "54522385",
     "home": "悉尼",
