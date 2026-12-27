@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-27T20:28:05.699Z",
+ "updatedAt": "2026-12-27T21:02:11.215Z",
  "matches": [
   {
    "code": "周一001",
@@ -421,7 +421,7 @@
     }
    },
    "analysis": null,
-   "analysisNote": "懂球帝赛程窗内未匹配到本场，对阵数据暂无。"
+   "analysisNote": "懂球帝对阵数据抓取失败，下一轮重试。"
   },
   {
    "code": "周一004",
@@ -505,7 +505,7 @@
     }
    },
    "analysis": null,
-   "analysisNote": "懂球帝赛程窗内未匹配到本场，对阵数据暂无。"
+   "analysisNote": "懂球帝对阵数据抓取失败，下一轮重试。"
   }
  ]
 }
