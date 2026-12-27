@@ -1,0 +1,142 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>竞彩工具</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#fff;color:#222;max-width:560px;margin:auto;padding-bottom:120px}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid #eee;padding:10px 12px;z-index:5}
+.tabs{display:flex;gap:8px}.tabs button{flex:1;padding:10px;border:1px solid #ddd;background:#fff;border-radius:999px;font-size:15px}
+.tabs button.on{background:#e60012;color:#fff;border-color:#e60012}.sub{color:#888;font-size:12px;margin-top:6px}
+.datebar{background:#5b9bd5;color:#fff;padding:10px 12px;font-weight:600;margin-top:10px}
+.match{display:flex;gap:8px;padding:10px 12px;border-bottom:1px solid #f0f0f0}
+.left{width:56px;text-align:center;font-size:12px;color:#666;flex:none}.league{color:#fff;border-radius:4px;padding:2px 0;margin:4px 0;background:#e60012}
+.right{flex:1}.teams{text-align:center;font-weight:600;margin-bottom:6px}.teams span{color:#999;font-weight:400}
+.grid{display:grid;grid-template-columns:28px 1fr 1fr 1fr 52px;gap:0}
+.cell{border:1px solid #5b9bd5;padding:9px 2px;text-align:center;font-size:14px;cursor:pointer;background:#fff}
+.cell.sel{background:#e60012;color:#fff}.cell.single{border-color:#e60012}.hc{display:flex;align-items:center;justify-content:center;color:#666}
+.more{border:1px solid #f60;color:#06c;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:13px}
+.panel{position:fixed;left:0;right:0;bottom:0;max-width:560px;margin:auto;background:#fff;border-top:1px solid #ddd;padding:12px;z-index:6;box-shadow:0 -4px 16px rgba(0,0,0,.08)}
+.chip{display:inline-block;border:1px solid #ccc;border-radius:999px;padding:5px 12px;margin:3px;cursor:pointer;font-size:13px}
+.chip.on{background:#e60012;color:#fff;border-color:#e60012}
+.btn{background:#e60012;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:15px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:9;display:none}.sheet{background:#fff;max-width:560px;margin:40px auto;padding:14px;max-height:85vh;overflow:auto;border-radius:12px}
+.opt{display:inline-block;border:1px solid #f60;border-radius:6px;padding:7px 9px;margin:3px;cursor:pointer;font-size:13px}.opt.sel{background:#e60012;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{border:1px solid #eee;padding:6px;text-align:center}
+.card{border:1px solid #eee;border-radius:12px;padding:12px;margin:10px 12px}.red{color:#e60012}.grey{color:#999}
+</style></head><body>
+<header><div class="tabs"><button id="tCalc" class="on" onclick="show('calc')">竞彩计算器</button><button id="tOu" onclick="show('ou')">竞彩大小球</button><button id="tLive" onclick="show('live')">比分直播</button></div>
+<div class="sub" id="upd"></div></header>
+<div id="calc"></div><div id="ou" style="display:none"></div><div id="live" style="display:none"></div>
+<div class="panel" id="panel" style="display:none"></div>
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<script>
+let D={matches:[]},SNAP=[],LIVE={},sel={},passSel=new Set(),bankers=new Set(),mult=1;
+const $=id=>document.getElementById(id);
+const PLAY={nspf:'胜平负',spf:'让球胜平负',bf:'比分',jqs:'总进球',bqc:'半全场'};
+const LAB={nspf:{3:'胜',1:'平',0:'负'},spf:{3:'胜',1:'平',0:'负'}};
+async function load(){
+ D=await (await fetch('data/matches.json?t='+Date.now())).json();
+ try{SNAP=await (await fetch('data/snapshots.json?t='+Date.now())).json();}catch{}
+ try{LIVE=await (await fetch('https://raw.githubusercontent.com/m808824693/jc/main/data/live-scores.json?t='+Date.now())).json();}catch{}
+ $('upd').textContent='更新 '+new Date(D.updatedAt).toLocaleString('zh-CN',{hour12:false})+(LIVE.u?' · 比分源 '+LIVE.u.slice(5,16):'');
+ renderCalc();renderOu();renderLive();
+}
+function show(k){for(const x of['calc','ou','live']){$(x).style.display=x===k?'':'none';$('t'+x[0].toUpperCase()+x.slice(1)).classList.toggle('on',x===k);}$('panel').style.display=k==='calc'&&Object.keys(sel).length?'':'none';}
+function key(m){return m.date+m.code}
+function renderCalc(){
+ let h='',last='';
+ for(const m of D.matches){ if(m.date!==last){last=m.date;const n=D.matches.filter(x=>x.date===last).length;h+=`<div class="datebar">${last} 共${n}场</div>`;}
+  const cells=play=>['3','1','0'].map(v=>{const o=m.odds[play]?.[v];const s=sel[key(m)]?.some(x=>x.play===play&&x.v===v);
+   return `<div class="cell ${s?'sel':''} ${play==='nspf'&&m.single?'single':''}" onclick="toggle('${key(m)}','${play}','${v}')">${LAB[play][v]} ${o??'-'}</div>`}).join('');
+  h+=`<div class="match"><div class="left"><div style="color:#06c;cursor:pointer" onclick="analysis('${key(m)}')">析</div>${m.code.slice(2)}<div class="league">${m.league}</div>${m.kickoff.slice(11)}</div>
+  <div class="right"><div class="teams"><span>[${m.homeRank??'-'}]</span> ${m.home} VS ${m.away} <span>[${m.awayRank??'-'}]</span></div>
+  <div class="grid"><div class="hc">0</div>${cells('nspf')}<div class="more" rowspan="2" onclick="more('${key(m)}')">更多玩法</div>
+  <div class="hc" style="color:${m.handicap<0?'red':'green'}">${m.handicap>0?'+':''}${m.handicap}</div>${cells('spf')}<div></div></div></div></div>`;}
+ h+=plansHtml();$('calc').innerHTML=h;renderPanel();
+}
+function toggle(k,play,v){const m=D.matches.find(x=>key(x)===k);const o=m.odds[play]?.[v];if(!o)return;
+ sel[k]=sel[k]||[];const i=sel[k].findIndex(x=>x.play===play&&x.v===v);
+ if(i>=0)sel[k].splice(i,1);else sel[k].push({play,v,odds:o});
+ if(!sel[k].length)delete sel[k];renderCalc();}
+function more(k){const m=D.matches.find(x=>key(x)===k);let h=`<h3>${m.home} VS ${m.away}</h3>`;
+ for(const play of['bf','jqs','bqc']){h+=`<h4>${PLAY[play]}</h4>`;
+  for(const[v,o]of Object.entries(m.odds[play]||{})){const s=sel[k]?.some(x=>x.play===play&&x.v===v);
+   h+=`<span class="opt ${s?'sel':''}" onclick="toggle('${k}','${play}','${v}');more('${k}')">${play==='jqs'?v+'球':play==='bqc'?v.replace(/3/g,'胜').replace(/1/g,'平').replace(/0/g,'负'):v} ${o}</span>`;}}
+ h+=`<p><button class="btn" onclick="closeModal()">确定</button></p>`;$('sheet').innerHTML=h;$('modal').style.display='block';}
+function closeModal(){$('modal').style.display='none';renderCalc();}
+function analysis(k){const m=D.matches.find(x=>key(x)===k);const lv=LIVE.m?.[m.code];
+ $('sheet').innerHTML=`<h3>对阵数据</h3><p>${m.code} ${m.league} · ${m.home}[${m.homeRank??'-'}] VS ${m.away}[${m.awayRank??'-'}] · ${m.kickoff} 开球</p>
+ <p>胜平负 ${JSON.stringify(m.odds.nspf||{})}　让球(${m.handicap}) ${JSON.stringify(m.odds.spf||{})}</p>
+ <p>${lv?`比分 ${lv.h}:${lv.a} ${lv.st||''} ${lv.mi>0?lv.mi+"'":''}`:'暂无比分'}</p><p class="grey">交锋/积分榜/近况静态版暂未接入，空间版为准。</p>
+ <button class="btn" onclick="closeModal()">关闭</button>`;$('modal').style.display='block';}
+// 串关组合
+function combos(arr,n){if(n===0)return[[]];if(arr.length<n)return[];const[a,...r]=arr;return[...combos(r,n-1).map(c=>[a,...c]),...combos(r,n)];}
+function passTypes(n){const t=[];for(let i=2;i<=Math.min(8,n);i++)t.push({id:i+'-1',label:i+'串1',sizes:[i]});
+ const M={'3':[3,4],'4':[4,5,6,11],'5':[5,6,10,16,20,26],'6':[6,7,15,20,22,35,42,50,57],'7':[7,8,21,35,50,60,70,84,120],'8':[8,9,28,56,70,93,168,247]};
+ // N串M 注数表（标准），sizes 由注数反推近似：用常见组合尺寸
+ const SZ={'3串3':[2],'3串4':[2,3],'4串4':[3],'4串5':[3,4],'4串6':[2],'4串11':[2,3,4],'5串5':[4],'5串6':[4,5],'5串10':[2],'5串16':[3,4,5],'5串20':[2,3],'5串26':[2,3,4,5],
+ '6串6':[5],'6串7':[5,6],'6串15':[2],'6串20':[3],'6串22':[4,5,6],'6串35':[2,3],'6串42':[3,4,5,6],'6串50':[2,3,4],'6串57':[2,3,4,5,6],
+ '7串7':[6],'7串8':[6,7],'7串21':[2],'7串35':[3],'7串50':[4,5,6,7],'7串60':[2,3,4],'7串70':[2,3],'7串84':[2,3,4,5],'7串120':[2,3,4,5,6,7],
+ '8串8':[7],'8串9':[7,8],'8串28':[2],'8串56':[3],'8串70':[4],'8串93':[5,6,7,8],'8串168':[2,3],'8串247':[2,3,4,5,6,7,8]};
+ for(const ms of(M[n]||[])){const id=n+'串'+ms;if(SZ[id])t.push({id,label:id,sizes:SZ[id]});}
+ if(n===1)t.push({id:'single',label:'单关',sizes:[1]});return t;}
+function calc(){const ks=Object.keys(sel);const n=ks.length;let bets=0,min=Infinity,max=0;
+ const bk=ks.filter(k=>bankers.has(k)),drag=ks.filter(k=>!bankers.has(k));
+ for(const pid of passSel){const t=passTypes(n).find(x=>x.id===pid);if(!t)continue;
+  for(const sz of t.sizes){const need=sz-bk.length;if(need<0)continue;
+   for(const dc of combos(drag,need)){const group=[...bk,...dc];
+    // 每场选项组合
+    let pools=[[]];for(const k of group){const nx=[];for(const p of pools)for(const o of sel[k])nx.push([...p,o.odds]);pools=nx;}
+    for(const p of pools){bets++;const prize=2*p.reduce((a,b)=>a*b,1)*mult;min=Math.min(min,prize);max=Math.max(max,prize);}}}}
+ return{bets,stake:bets*2*mult,min:bets?min:0,max};}
+function renderPanel(){const ks=Object.keys(sel);const p=$('panel');
+ if(!ks.length){p.style.display='none';return;}p.style.display='';
+ const types=passTypes(ks.length);const c=calc();
+ p.innerHTML=`<div>已选 ${ks.length} 场 ${ks.map(k=>`<span class="chip ${bankers.has(k)?'on':''}" onclick="banker('${k}')">${D.matches.find(m=>key(m)===k).code}${bankers.has(k)?' 胆':''}</span>`).join('')}</div>
+ <div>${types.map(t=>`<span class="chip ${passSel.has(t.id)?'on':''}" onclick="pass('${t.id}')">${t.label}</span>`).join('')}</div>
+ <div>倍数 <button onclick="mult=Math.max(1,mult-1);renderPanel()">－</button> ${mult} <button onclick="mult++;renderPanel()">＋</button>
+ 　金额 <b class="red">${c.stake}</b> 元　奖金 ${c.bets?(c.min===c.max?c.max.toFixed(2):c.min.toFixed(2)+'–'+c.max.toFixed(2)):0} 元
+ <button class="btn" onclick="savePlan()">保存</button></div>`;}
+function banker(k){bankers.has(k)?bankers.delete(k):bankers.add(k);renderPanel();}
+function pass(id){passSel.has(id)?passSel.delete(id):passSel.add(id);renderPanel();}
+function savePlan(){const c=calc();if(!c.bets){alert('先选过关方式');return;}
+ const plans=JSON.parse(localStorage.jtPlans||'[]');
+ plans.unshift({at:Date.now(),sel:JSON.parse(JSON.stringify(sel)),pass:[...passSel],bankers:[...bankers],mult,...c,
+  meta:Object.fromEntries(Object.keys(sel).map(k=>{const m=D.matches.find(x=>key(x)===k);return[k,{code:m.code,home:m.home,away:m.away,handicap:m.handicap,kickoff:m.kickoff}];}))});
+ localStorage.jtPlans=JSON.stringify(plans);alert('方案保存成功');renderCalc();}
+function hitOpt(o,meta,lv){if(!lv||lv.f!==1)return null;const h=lv.h,a=lv.a;
+ if(o.play==='nspf')return o.v===(h>a?'3':h===a?'1':'0');
+ if(o.play==='spf'){const d=h+meta.handicap-a;return o.v===(d>0?'3':d===0?'1':'0');}
+ if(o.play==='jqs')return +o.v===Math.min(7,h+a);
+ if(o.play==='bf'){const s=h+':'+a;if(o.v===s)return true;if(o.v==='胜其它')return h>a&&!['1:0','2:0','2:1','3:0','3:1','3:2','4:0','4:1','4:2','5:0','5:1','5:2'].includes(s);
+  if(o.v==='平其它')return h===a&&!['0:0','1:1','2:2','3:3'].includes(s);if(o.v==='负其它')return h<a&&!['0:1','0:2','1:2','0:3','1:3','2:3','0:4','1:4','2:4','0:5','1:5','2:5'].includes(s);return false;}
+ return null;} // bqc 无半场比分暂不判
+function plansHtml(){const plans=JSON.parse(localStorage.jtPlans||'[]');if(!plans.length)return'';
+ return '<div class="datebar">保存记录</div>'+plans.map((p,i)=>{let lines='';
+  for(const[k,opts]of Object.entries(p.sel)){const meta=p.meta[k];const lv=LIVE.m?.[meta.code];
+   lines+=`<div>${meta.code} ${meta.home} ${lv?`<b class="red">${lv.mi>0?lv.mi+"' ":''}${lv.h}:${lv.a}</b>`:meta.kickoff.slice(5)} ${meta.away}：`+
+    opts.map(o=>{const hit=hitOpt(o,meta,lv);return `<span class="${hit===true?'red':hit===false?'grey':''}">${PLAY[o.play]}${o.v} ${o.odds}${hit===true?' 中':hit===false?' 未中':''}</span>`}).join('、')+'</div>';}
+  return `<div class="card"><b>我的方案-${plans.length-i}</b> 金额 ${p.stake} 元 [${p.mult}倍] 奖金 ${p.min.toFixed(2)}–${p.max.toFixed(2)} 元 ${p.pass.join(' ')}${lines}
+  <button onclick="delPlan(${i})">删除</button></div>`;}).join('');}
+function delPlan(i){const p=JSON.parse(localStorage.jtPlans||'[]');p.splice(i,1);localStorage.jtPlans=JSON.stringify(p);renderCalc();}
+// 竞彩大小球
+function devig(o){const inv=Object.entries(o).map(([k,v])=>[k,1/v]);const s=inv.reduce((a,x)=>a+x[1],0);return Object.fromEntries(inv.map(([k,v])=>[k,v/s]));}
+function renderOu(){let h='';
+ for(const m of D.matches){const jqs=m.odds.jqs||{};const p=devig(jqs);
+  const lam=Object.entries(p).reduce((a,[k,v])=>a+Math.min(7,+k)*v,0);
+  const top=Object.entries(p).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  const np=m.odds.nspf?devig(m.odds.nspf):null;let rec='-';
+  if(np){const s=Object.entries(np).sort((a,b)=>b[1]-a[1]);const lab={'3':'1','1':'x','0':'2'};
+   rec=(s[0][1]>=0.5&&s[0][1]-s[1][1]>=0.15)?lab[s[0][0]]:[lab[s[0][0]],lab[s[1][0]]].sort((a,b)=>'1x2'.indexOf(a)-'1x2'.indexOf(b)).join('');}
+  const rr=m.odds.nspf?(1/Object.values(m.odds.nspf).reduce((a,v)=>a+1/v,0)*100).toFixed(1):'-';
+  const first=SNAP.find(s=>s.odds[key(m)]?.jqs);const open=first?.odds[key(m)].jqs;
+  const rows=Object.keys(jqs).map(g=>{const cur=p[g]*100;const op=open?devig(open)[g]*100:cur;
+   return `<tr><td>${g}球</td><td>${open?open[g]:'-'}</td><td>${jqs[g]}</td><td>${op.toFixed(1)}%</td><td>${cur.toFixed(1)}%</td><td>${(cur-op>=0?'+':'')+(cur-op).toFixed(2)}</td></tr>`}).join('');
+  h+=`<div class="card"><b>${m.code} ${m.league}</b> ${m.home} VS ${m.away} ${m.kickoff.slice(5)} ${m.score?'赛果 '+m.score:''}<br>
+  期望进球 λ≈${lam.toFixed(2)}　首选 ${top.map(x=>x[0]+'球').join('/')}　竞彩1×2推荐 <b class="red">${rec}</b>　竞彩返还率 ${rr}%${m.crown?'　皇冠 '+JSON.stringify(m.crown.raw):'　皇冠暂无'}
+  <table><tr><th>进球</th><th>初赔</th><th>现赔</th><th>初赔%</th><th>现赔%</th><th>差异</th></tr>${rows}</table></div>`;}
+ $('ou').innerHTML=h||'<p style="padding:12px">暂无数据</p>';}
+function renderLive(){let h='<div class="datebar">比分直播 / 赛果开奖</div>';
+ for(const m of D.matches){const lv=LIVE.m?.[m.code];
+  h+=`<div class="match"><div class="left">${m.code}<div class="league">${m.league}</div>${m.kickoff.slice(5)}</div>
+  <div class="right teams">${m.home} <b class="red">${lv?lv.h+' : '+lv.a:'VS'}</b> ${m.away} <span>${lv?(lv.f===1?'已完成':(lv.mi>0?lv.mi+"'":lv.st||'')):'待开奖'}</span></div></div>`;}
+ $('live').innerHTML=h;}
+load();setInterval(load,5*60e3);
+</script></body></html>
