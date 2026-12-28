@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-28T22:03:43.140Z",
+ "updatedAt": "2026-12-28T23:05:48.973Z",
  "matches": [
   {
    "code": "周二001",
@@ -99,6 +99,7 @@
     "euroLive": "2.33 / 3.50 / 2.95",
     "rr": 95
    },
+   "crownStale": true,
    "analysis": {
     "dqdId": "54522400",
     "home": "墨尔本胜利",
