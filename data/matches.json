@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31T05:43:08.024Z",
+ "updatedAt": "2026-12-31T06:50:48.489Z",
  "matches": [
   {
    "code": "周四001",
@@ -33,13 +33,13 @@
      "3": 2.1
     },
     "bqc": {
-     "3-3": 7.75,
+     "3-3": 7.95,
      "3-1": 14,
      "3-0": 16,
      "1-3": 11,
      "1-1": 6.75,
      "1-0": 4.3,
-     "0-3": 25,
+     "0-3": 23,
      "0-1": 14,
      "0-0": 2.45
     },
@@ -56,13 +56,13 @@
      "5:0": 200,
      "5:1": 150,
      "5:2": 150,
-     "胜其它": 75,
+     "胜其它": 50,
      "0:0": 17,
      "1:1": 7.25,
      "2:2": 12,
      "3:3": 38,
      "平其它": 100,
-     "0:1": 8.25,
+     "0:1": 8.7,
      "0:2": 8,
      "1:2": 6.8,
      "0:3": 12,
@@ -816,8 +816,8 @@
    "league": "英冠",
    "home": "米尔沃尔",
    "away": "伍尔弗汉普顿",
-   "homeRank": null,
-   "awayRank": null,
+   "homeRank": 16,
+   "awayRank": 3,
    "handicap": 1,
    "single": false,
    "singles": {
@@ -1368,8 +1368,8 @@
    "league": "英冠",
    "home": "伯明翰",
    "away": "朴次茅斯",
-   "homeRank": null,
-   "awayRank": null,
+   "homeRank": 5,
+   "awayRank": 17,
    "handicap": -1,
    "single": false,
    "singles": {
@@ -1920,8 +1920,8 @@
    "league": "英冠",
    "home": "沃特福德",
    "away": "女王巡游",
-   "homeRank": null,
-   "awayRank": null,
+   "homeRank": 19,
+   "awayRank": 12,
    "handicap": 1,
    "single": false,
    "singles": {
@@ -2472,8 +2472,8 @@
    "league": "英冠",
    "home": "西布罗姆",
    "away": "斯托克城",
-   "homeRank": null,
-   "awayRank": null,
+   "homeRank": 4,
+   "awayRank": 2,
    "handicap": -1,
    "single": false,
    "singles": {
@@ -3024,8 +3024,8 @@
    "league": "英冠",
    "home": "雷克斯",
    "away": "博尔顿",
-   "homeRank": null,
-   "awayRank": null,
+   "homeRank": 11,
+   "awayRank": 13,
    "handicap": -1,
    "single": false,
    "singles": {
@@ -3569,8 +3569,8 @@
    "league": "英冠",
    "home": "德比郡",
    "away": "布莱克本",
-   "homeRank": null,
-   "awayRank": null,
+   "homeRank": 21,
+   "awayRank": 14,
    "handicap": -1,
    "single": false,
    "singles": {
@@ -4121,8 +4121,8 @@
    "league": "英冠",
    "home": "伯恩利",
    "away": "谢菲联",
-   "homeRank": null,
-   "awayRank": null,
+   "homeRank": 22,
+   "awayRank": 9,
    "handicap": 1,
    "single": false,
    "singles": {
