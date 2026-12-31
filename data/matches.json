@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31T18:34:27.026Z",
+ "updatedAt": "2026-12-31T19:35:54.696Z",
  "matches": [
   {
    "code": "周五001",
@@ -96,6 +96,7 @@
     "euroLive": "1.60 / 4.70 / 4.75",
     "rr": 95
    },
+   "crownStale": true,
    "analysis": {
     "dqdId": "54522375",
     "home": "西悉尼流浪者",
@@ -502,6 +503,7 @@
     "euroLive": "3.25 / 3.60 / 2.02",
     "rr": 93
    },
+   "crownStale": true,
    "analysis": {
     "dqdId": "54490500",
     "home": "米尔沃尔",
@@ -1054,6 +1056,7 @@
     "euroLive": "1.80 / 3.60 / 4.00",
     "rr": 92
    },
+   "crownStale": true,
    "analysis": {
     "dqdId": "54490495",
     "home": "伯明翰",
@@ -1606,6 +1609,7 @@
     "euroLive": "2.70 / 3.40 / 2.38",
     "rr": 92
    },
+   "crownStale": true,
    "analysis": {
     "dqdId": "54490502",
     "home": "沃特福德",
@@ -2158,6 +2162,7 @@
     "euroLive": "2.00 / 3.40 / 3.50",
     "rr": 93
    },
+   "crownStale": true,
    "analysis": {
     "dqdId": "54490503",
     "home": "西布朗",
@@ -2710,6 +2715,7 @@
     "euroLive": "1.93 / 3.60 / 3.50",
     "rr": 92
    },
+   "crownStale": true,
    "analysis": {
     "dqdId": "54490506",
     "home": "雷克瑟姆",
@@ -3255,6 +3261,7 @@
     "euroLive": "2.29 / 3.50 / 2.80",
     "rr": 93
    },
+   "crownStale": true,
    "analysis": {
     "dqdId": "54490498",
     "home": "德比郡",
