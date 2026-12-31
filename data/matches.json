@@ -1,5 +1,5 @@
 {
- "updatedAt": "2026-12-31T07:59:53.145Z",
+ "updatedAt": "2026-12-31T08:51:05.395Z",
  "matches": [
   {
    "code": "周四001",
@@ -19,7 +19,7 @@
     "bf": true,
     "bqc": true
    },
-   "ended": false,
+   "ended": true,
    "score": null,
    "odds": {
     "nspf": {
