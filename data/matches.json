@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-01T14:19:06.578Z",
+ "updatedAt": "2027-01-01T15:14:29.235Z",
  "matches": [
   {
    "code": "周五001",
@@ -2513,7 +2513,7 @@
    "home": "雷克斯",
    "away": "博尔顿",
    "homeRank": 11,
-   "awayRank": 13,
+   "awayRank": 14,
    "handicap": -1,
    "single": false,
    "singles": {
@@ -3058,7 +3058,7 @@
    "home": "德比郡",
    "away": "布莱克本",
    "homeRank": 21,
-   "awayRank": 14,
+   "awayRank": 15,
    "handicap": -1,
    "single": false,
    "singles": {
