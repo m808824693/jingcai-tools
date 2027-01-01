@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-01T16:12:20.518Z",
+ "updatedAt": "2027-01-01T17:09:01.096Z",
  "matches": [
   {
    "code": "周五008",
@@ -9,7 +9,7 @@
    "home": "伯恩利",
    "away": "谢菲联",
    "homeRank": 22,
-   "awayRank": 9,
+   "awayRank": 11,
    "handicap": 1,
    "single": false,
    "singles": {
@@ -96,6 +96,7 @@
     "euroLive": "2.80 / 3.55 / 2.26",
     "rr": 92
    },
+   "crownStale": true,
    "analysis": {
     "dqdId": "54490497",
     "home": "伯恩利",
@@ -648,6 +649,7 @@
     "euroLive": "1.77 / 3.55 / 5.10",
     "rr": 96
    },
+   "crownStale": true,
    "analysis": {
     "dqdId": "54483860",
     "home": "利兹联",
@@ -1156,6 +1158,7 @@
     "euroLive": "1.94 / 3.70 / 3.80",
     "rr": 95
    },
+   "crownStale": true,
    "analysis": {
     "dqdId": "54522414",
     "home": "悉尼",
@@ -1555,6 +1558,7 @@
     "euroLive": "2.72 / 3.00 / 2.95",
     "rr": 96
    },
+   "crownStale": true,
    "analysis": {
     "dqdId": "54471017",
     "home": "卡利亚里",
@@ -2063,6 +2067,7 @@
     "euroLive": "4.80 / 4.10 / 1.70",
     "rr": 96
    },
+   "crownStale": true,
    "analysis": {
     "dqdId": "54493526",
     "home": "巴列卡诺",
@@ -2571,6 +2576,7 @@
     "euroLive": "3.50 / 3.90 / 2.01",
     "rr": 96
    },
+   "crownStale": true,
    "analysis": {
     "dqdId": "54470999",
     "home": "佛罗伦萨",
@@ -3079,6 +3085,7 @@
     "euroLive": "2.29 / 3.25 / 3.35",
     "rr": 96
    },
+   "crownStale": true,
    "analysis": {
     "dqdId": "54470992",
     "home": "都灵",
@@ -3587,6 +3594,7 @@
     "euroLive": "2.56 / 3.30 / 2.85",
     "rr": 96
    },
+   "crownStale": true,
    "analysis": {
     "dqdId": "54493523",
     "home": "莱万特",
@@ -4087,7 +4095,7 @@
     }
    },
    "analysis": null,
-   "analysisNote": "懂球帝赛程窗内未匹配到本场，对阵数据暂无。"
+   "analysisNote": "懂球帝对阵数据抓取失败，下一轮重试。"
   },
   {
    "code": "周六013",
@@ -4176,7 +4184,7 @@
     }
    },
    "analysis": null,
-   "analysisNote": "懂球帝赛程窗内未匹配到本场，对阵数据暂无。"
+   "analysisNote": "懂球帝对阵数据抓取失败，下一轮重试。"
   },
   {
    "code": "周六015",
@@ -4265,7 +4273,7 @@
     }
    },
    "analysis": null,
-   "analysisNote": "懂球帝赛程窗内未匹配到本场，对阵数据暂无。"
+   "analysisNote": "懂球帝对阵数据抓取失败，下一轮重试。"
   },
   {
    "code": "周六016",
@@ -4354,7 +4362,7 @@
     }
    },
    "analysis": null,
-   "analysisNote": "懂球帝赛程窗内未匹配到本场，对阵数据暂无。"
+   "analysisNote": "懂球帝对阵数据抓取失败，下一轮重试。"
   },
   {
    "code": "周六017",
@@ -4438,7 +4446,7 @@
     }
    },
    "analysis": null,
-   "analysisNote": "懂球帝赛程窗内未匹配到本场，对阵数据暂无。"
+   "analysisNote": "懂球帝对阵数据抓取失败，下一轮重试。"
   },
   {
    "code": "周六018",
@@ -4527,7 +4535,7 @@
     }
    },
    "analysis": null,
-   "analysisNote": "懂球帝赛程窗内未匹配到本场，对阵数据暂无。"
+   "analysisNote": "懂球帝对阵数据抓取失败，下一轮重试。"
   },
   {
    "code": "周六019",
@@ -4616,7 +4624,7 @@
     }
    },
    "analysis": null,
-   "analysisNote": "懂球帝赛程窗内未匹配到本场，对阵数据暂无。"
+   "analysisNote": "懂球帝对阵数据抓取失败，下一轮重试。"
   },
   {
    "code": "周六020",
@@ -4705,7 +4713,7 @@
     }
    },
    "analysis": null,
-   "analysisNote": "懂球帝赛程窗内未匹配到本场，对阵数据暂无。"
+   "analysisNote": "懂球帝对阵数据抓取失败，下一轮重试。"
   },
   {
    "code": "周六021",
@@ -4794,7 +4802,7 @@
     }
    },
    "analysis": null,
-   "analysisNote": "懂球帝赛程窗内未匹配到本场，对阵数据暂无。"
+   "analysisNote": "懂球帝对阵数据抓取失败，下一轮重试。"
   },
   {
    "code": "周六022",
@@ -4883,7 +4891,7 @@
     }
    },
    "analysis": null,
-   "analysisNote": "懂球帝赛程窗内未匹配到本场，对阵数据暂无。"
+   "analysisNote": "懂球帝对阵数据抓取失败，下一轮重试。"
   },
   {
    "code": "周日001",
@@ -4972,7 +4980,7 @@
     }
    },
    "analysis": null,
-   "analysisNote": "懂球帝赛程窗内未匹配到本场，对阵数据暂无。"
+   "analysisNote": "懂球帝对阵数据抓取失败，下一轮重试。"
   },
   {
    "code": "周日002",
@@ -5056,7 +5064,7 @@
     }
    },
    "analysis": null,
-   "analysisNote": "懂球帝赛程窗内未匹配到本场，对阵数据暂无。"
+   "analysisNote": "懂球帝对阵数据抓取失败，下一轮重试。"
   },
   {
    "code": "周日003",
@@ -5145,7 +5153,7 @@
     }
    },
    "analysis": null,
-   "analysisNote": "懂球帝赛程窗内未匹配到本场，对阵数据暂无。"
+   "analysisNote": "懂球帝对阵数据抓取失败，下一轮重试。"
   },
   {
    "code": "周日005",
@@ -5234,7 +5242,7 @@
     }
    },
    "analysis": null,
-   "analysisNote": "懂球帝赛程窗内未匹配到本场，对阵数据暂无。"
+   "analysisNote": "懂球帝对阵数据抓取失败，下一轮重试。"
   },
   {
    "code": "周日006",
@@ -5323,7 +5331,7 @@
     }
    },
    "analysis": null,
-   "analysisNote": "懂球帝赛程窗内未匹配到本场，对阵数据暂无。"
+   "analysisNote": "懂球帝对阵数据抓取失败，下一轮重试。"
   },
   {
    "code": "周日007",
@@ -5412,7 +5420,7 @@
     }
    },
    "analysis": null,
-   "analysisNote": "懂球帝赛程窗内未匹配到本场，对阵数据暂无。"
+   "analysisNote": "懂球帝对阵数据抓取失败，下一轮重试。"
   },
   {
    "code": "周日008",
@@ -5590,7 +5598,7 @@
     }
    },
    "analysis": null,
-   "analysisNote": "懂球帝赛程窗内未匹配到本场，对阵数据暂无。"
+   "analysisNote": "懂球帝对阵数据抓取失败，下一轮重试。"
   },
   {
    "code": "周日010",
@@ -5679,7 +5687,7 @@
     }
    },
    "analysis": null,
-   "analysisNote": "懂球帝赛程窗内未匹配到本场，对阵数据暂无。"
+   "analysisNote": "懂球帝对阵数据抓取失败，下一轮重试。"
   },
   {
    "code": "周日012",
@@ -5768,7 +5776,7 @@
     }
    },
    "analysis": null,
-   "analysisNote": "懂球帝赛程窗内未匹配到本场，对阵数据暂无。"
+   "analysisNote": "懂球帝对阵数据抓取失败，下一轮重试。"
   },
   {
    "code": "周日013",
@@ -5857,7 +5865,7 @@
     }
    },
    "analysis": null,
-   "analysisNote": "懂球帝赛程窗内未匹配到本场，对阵数据暂无。"
+   "analysisNote": "懂球帝对阵数据抓取失败，下一轮重试。"
   },
   {
    "code": "周日014",
@@ -5946,7 +5954,7 @@
     }
    },
    "analysis": null,
-   "analysisNote": "懂球帝赛程窗内未匹配到本场，对阵数据暂无。"
+   "analysisNote": "懂球帝对阵数据抓取失败，下一轮重试。"
   },
   {
    "code": "周日015",
@@ -6035,7 +6043,7 @@
     }
    },
    "analysis": null,
-   "analysisNote": "懂球帝赛程窗内未匹配到本场，对阵数据暂无。"
+   "analysisNote": "懂球帝对阵数据抓取失败，下一轮重试。"
   },
   {
    "code": "周日016",
@@ -6124,7 +6132,7 @@
     }
    },
    "analysis": null,
-   "analysisNote": "懂球帝赛程窗内未匹配到本场，对阵数据暂无。"
+   "analysisNote": "懂球帝对阵数据抓取失败，下一轮重试。"
   },
   {
    "code": "周日017",
@@ -6213,7 +6221,7 @@
     }
    },
    "analysis": null,
-   "analysisNote": "懂球帝赛程窗内未匹配到本场，对阵数据暂无。"
+   "analysisNote": "懂球帝对阵数据抓取失败，下一轮重试。"
   },
   {
    "code": "周日018",
@@ -6302,7 +6310,7 @@
     }
    },
    "analysis": null,
-   "analysisNote": "懂球帝赛程窗内未匹配到本场，对阵数据暂无。"
+   "analysisNote": "懂球帝对阵数据抓取失败，下一轮重试。"
   }
  ]
 }
