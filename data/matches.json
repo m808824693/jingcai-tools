@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-02T17:55:18.458Z",
+ "updatedAt": "2027-01-02T18:28:00.314Z",
  "matches": [
   {
    "code": "周六016",
@@ -96,6 +96,7 @@
     "euroLive": "4.90 / 3.85 / 1.73",
     "rr": 96
    },
+   "crownStale": true,
    "analysis": {
     "dqdId": "54471005",
     "home": "蒙扎",
@@ -599,6 +600,7 @@
     "euroLive": "16.00 / 8.00 / 1.17",
     "rr": 96
    },
+   "crownStale": true,
    "analysis": {
     "dqdId": "54493522",
     "home": "西班牙人",
@@ -1107,6 +1109,7 @@
     "euroLive": "1.49 / 4.70 / 5.90",
     "rr": 95
    },
+   "crownStale": true,
    "analysis": {
     "dqdId": "54473979",
     "home": "图卢兹",
@@ -1506,7 +1509,7 @@
    "home": "特鲁瓦",
    "away": "雷恩",
    "homeRank": 14,
-   "awayRank": 6,
+   "awayRank": 7,
    "handicap": 1,
    "single": false,
    "singles": {
@@ -1593,6 +1596,7 @@
     "euroLive": "3.40 / 3.90 / 1.99",
     "rr": 95
    },
+   "crownStale": true,
    "analysis": {
     "dqdId": "54473980",
     "home": "特鲁瓦",
@@ -1991,7 +1995,7 @@
    "league": "法甲",
    "home": "洛里昂",
    "away": "欧塞尔",
-   "homeRank": 8,
+   "homeRank": 9,
    "awayRank": 16,
    "handicap": -1,
    "single": false,
@@ -2079,6 +2083,7 @@
     "euroLive": "1.73 / 3.70 / 4.95",
     "rr": 95
    },
+   "crownStale": true,
    "analysis": {
     "dqdId": "54473976",
     "home": "洛里昂",
@@ -2477,7 +2482,7 @@
    "league": "法甲",
    "home": "摩纳哥",
    "away": "尼斯",
-   "homeRank": 5,
+   "homeRank": 6,
    "awayRank": 11,
    "handicap": -1,
    "single": false,
@@ -2565,6 +2570,7 @@
     "euroLive": "1.94 / 3.90 / 3.55",
     "rr": 95
    },
+   "crownStale": true,
    "analysis": {
     "dqdId": "54473977",
     "home": "摩纳哥",
@@ -3051,6 +3057,7 @@
     "euroLive": "1.36 / 4.90 / 7.20",
     "rr": 93
    },
+   "crownStale": true,
    "analysis": {
     "dqdId": "54506897",
     "home": "葡萄牙体育",
@@ -3537,6 +3544,7 @@
     "euroLive": "1.66 / 4.15 / 4.85",
     "rr": 95
    },
+   "crownStale": true,
    "analysis": {
     "dqdId": "54522391",
     "home": "墨尔本胜利",
@@ -3945,6 +3953,7 @@
     "euroLive": "1.25 / 7.00 / 10.50",
     "rr": 96
    },
+   "crownStale": true,
    "analysis": {
     "dqdId": "54471018",
     "home": "国际米兰",
@@ -4453,6 +4462,7 @@
     "euroLive": "1.92 / 3.85 / 3.80",
     "rr": 96
    },
+   "crownStale": true,
    "analysis": {
     "dqdId": "54493529",
     "home": "比利亚雷亚尔",
@@ -4961,6 +4971,7 @@
     "euroLive": "1.84 / 4.10 / 3.95",
     "rr": 96
    },
+   "crownStale": true,
    "analysis": {
     "dqdId": "54483858",
     "home": "切尔西",
@@ -5201,6 +5212,7 @@
     "euroLive": "3.45 / 3.65 / 2.09",
     "rr": 96
    },
+   "crownStale": true,
    "analysis": {
     "dqdId": "54470978",
     "home": "乌迪内斯",
@@ -5709,6 +5721,7 @@
     "euroLive": "1.28 / 6.10 / 10.50",
     "rr": 96
    },
+   "crownStale": true,
    "analysis": {
     "dqdId": "54470997",
     "home": "科莫",
@@ -6130,7 +6143,7 @@
    "home": "勒芒",
    "away": "里昂",
    "homeRank": 13,
-   "awayRank": 4,
+   "awayRank": 5,
    "handicap": 1,
    "single": false,
    "singles": {
@@ -6217,6 +6230,7 @@
     "euroLive": "3.85 / 3.60 / 1.95",
     "rr": 95
    },
+   "crownStale": true,
    "analysis": {
     "dqdId": "54473974",
     "home": "勒芒",
@@ -6793,7 +6807,7 @@
    "league": "法甲",
    "home": "里尔",
    "away": "斯特拉斯",
-   "homeRank": 7,
+   "homeRank": 8,
    "awayRank": 15,
    "handicap": -1,
    "single": false,
