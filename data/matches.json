@@ -1,5 +1,5 @@
 {
- "updatedAt": "2027-01-02T14:59:37.819Z",
+ "updatedAt": "2027-01-02T15:30:35.821Z",
  "matches": [
   {
    "code": "周六001",
@@ -2142,7 +2142,7 @@
     "bf": true,
     "bqc": true
    },
-   "ended": false,
+   "ended": true,
    "score": null,
    "odds": {
     "spf": {
@@ -2645,7 +2645,7 @@
     "bf": true,
     "bqc": true
    },
-   "ended": false,
+   "ended": true,
    "score": null,
    "odds": {
     "nspf": {
@@ -3153,7 +3153,7 @@
     "bf": true,
     "bqc": true
    },
-   "ended": false,
+   "ended": true,
    "score": null,
    "odds": {
     "nspf": {
@@ -3661,7 +3661,7 @@
     "bf": true,
     "bqc": true
    },
-   "ended": false,
+   "ended": true,
    "score": null,
    "odds": {
     "nspf": {
@@ -3720,13 +3720,13 @@
     },
     "jqs": {
      "0": 35,
-     "1": 11,
-     "2": 5.6,
-     "3": 4.25,
+     "1": 11.5,
+     "2": 6,
+     "3": 4.5,
      "4": 4,
-     "5": 5.25,
-     "6": 7,
-     "7": 7.25
+     "5": 5.05,
+     "6": 6.75,
+     "7": 6.5
     }
    },
    "crown": {
@@ -4169,7 +4169,7 @@
     "bf": true,
     "bqc": true
    },
-   "ended": false,
+   "ended": true,
    "score": null,
    "odds": {
     "nspf": {
@@ -4677,7 +4677,7 @@
     "bf": true,
     "bqc": true
    },
-   "ended": false,
+   "ended": true,
    "score": null,
    "odds": {
     "nspf": {
@@ -5185,7 +5185,7 @@
     "bf": true,
     "bqc": true
    },
-   "ended": false,
+   "ended": true,
    "score": null,
    "odds": {
     "nspf": {
@@ -5495,7 +5495,7 @@
     "bf": true,
     "bqc": true
    },
-   "ended": false,
+   "ended": true,
    "score": null,
    "odds": {
     "nspf": {
@@ -6003,7 +6003,7 @@
     "bf": true,
     "bqc": true
    },
-   "ended": false,
+   "ended": true,
    "score": null,
    "odds": {
     "nspf": {
@@ -6511,7 +6511,7 @@
     "bf": true,
     "bqc": true
    },
-   "ended": false,
+   "ended": true,
    "score": null,
    "odds": {
     "nspf": {
@@ -7019,7 +7019,7 @@
     "bf": true,
     "bqc": true
    },
-   "ended": false,
+   "ended": true,
    "score": null,
    "odds": {
     "nspf": {
@@ -7527,7 +7527,7 @@
     "bf": true,
     "bqc": true
    },
-   "ended": false,
+   "ended": true,
    "score": null,
    "odds": {
     "spf": {
@@ -8030,7 +8030,7 @@
     "bf": true,
     "bqc": true
    },
-   "ended": false,
+   "ended": true,
    "score": null,
    "odds": {
     "nspf": {
@@ -8516,7 +8516,7 @@
     "bf": true,
     "bqc": true
    },
-   "ended": false,
+   "ended": true,
    "score": null,
    "odds": {
     "nspf": {
@@ -9002,7 +9002,7 @@
     "bf": true,
     "bqc": true
    },
-   "ended": false,
+   "ended": true,
    "score": null,
    "odds": {
     "nspf": {
@@ -9488,7 +9488,7 @@
     "bf": true,
     "bqc": true
    },
-   "ended": false,
+   "ended": true,
    "score": null,
    "odds": {
     "nspf": {
@@ -9974,7 +9974,7 @@
     "bf": true,
     "bqc": true
    },
-   "ended": false,
+   "ended": true,
    "score": null,
    "odds": {
     "nspf": {
